@@ -1,23 +1,23 @@
-# Verwendete Komponenten
+# Third-party components
 
-Das Repository enthält keinen fremden Quellcode, nur Lizenztexte für den Installer. Die folgenden Komponenten werden bei der Einrichtung aus den offiziellen Paketquellen geladen.
+The repository contains no third-party source code, only licence texts for the installer. The following components are downloaded from the official package sources during setup.
 
-| Komponente | Verwendung | Lizenz |
+| Component | Use | Licence |
 |---|---|---|
-| [PySide6 Essentials und Shiboken6](https://doc.qt.io/qtforpython-6/) | Oberfläche des Windows-Programms | LGPL-3.0, alternativ GPL oder kommerziell |
-| [Qt 6](https://www.qt.io/) | Bestandteil von PySide6 | LGPL-3.0, einzelne Teile abweichend |
-| [comtypes](https://github.com/enthought/comtypes) | Zugriff auf die Bedienungshilfen von Windows | MIT |
-| [Python](https://www.python.org/) | Laufzeitumgebung, im Installer enthalten | PSF License |
-| [PyInstaller](https://pyinstaller.org/) | Bündelung, das Startprogramm ist im Installer enthalten | GPL-2.0 mit Ausnahme für beliebige Programme |
-| [Inno Setup](https://jrsoftware.org/isinfo.php) | Erstellung des Installers | Inno Setup License |
-| [pytest](https://pytest.org/) | Nur für Tests | MIT |
+| [PySide6 Essentials and Shiboken6](https://doc.qt.io/qtforpython-6/) | User interface of the Windows program | LGPL-3.0, alternatively GPL or commercial |
+| [Qt 6](https://www.qt.io/) | Part of PySide6 | LGPL-3.0, some parts differ |
+| [comtypes](https://github.com/enthought/comtypes) | Access to the accessibility interface of Windows | MIT |
+| [Python](https://www.python.org/) | Runtime environment, included in the installer | PSF License |
+| [PyInstaller](https://pyinstaller.org/) | Bundling, its start program is included in the installer | GPL-2.0 with an exception for programs under any licence |
+| [Inno Setup](https://jrsoftware.org/isinfo.php) | Creation of the installer | Inno Setup License |
+| [pytest](https://pytest.org/) | Tests only | MIT |
 
-## Hinweis für fertige Programmpakete
+## Note on finished program packages
 
-Wer DeskNotes zusammen mit PySide6 und Qt als fertiges Paket weitergibt, muss die Bedingungen der LGPL-3.0 erfüllen. Dazu gehören der Hinweis auf die Verwendung, die Lizenztexte, der Zugang zum Quellcode der Bibliotheken und die Möglichkeit, die Bibliotheken auszutauschen. Das Repository liefert diese Bibliotheken nicht mit.
+Anyone who distributes DeskNotes together with PySide6 and Qt as a finished package must comply with the terms of the LGPL-3.0. These include a notice that the libraries are used, the licence texts, access to the source code of the libraries and the possibility to replace the libraries. The repository does not include these libraries.
 
-Der Installer legt die Lizenztexte und die Adressen der Quellen im Programmordner unter `licenses` ab. PySide6 und Qt liegen dort unverändert als einzelne Dateien im Ordner `_internal` und lassen sich austauschen.
+The installer places the licence texts and the addresses of the sources in the folder `licenses` within the program folder. PySide6 and Qt are stored unmodified as separate files in the folder `_internal` of the program folder and can be replaced.
 
-## Marken
+## Trademarks
 
-Namen fremder Produkte werden nur zur Beschreibung der Kompatibilität genannt. DeskNotes verwendet keine Logos oder Symbole von Google oder Microsoft.
+Names of third-party products are used only to describe compatibility. DeskNotes uses no logos or icons of Google or Microsoft.

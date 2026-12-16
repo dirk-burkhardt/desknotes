@@ -1,69 +1,69 @@
 # DeskNotes for Google Notes
 
-DeskNotes zeigt ausgewählte Notizen aus Google Notizen (Google Keep™) als Zettel auf dem Windows-Desktop. Bearbeitet werden die Notizen weiterhin auf der normalen Webseite, die DeskNotes in einem eigenen Fenster öffnet.
+DeskNotes shows selected notes from Google Keep™ as notes on the Windows desktop. You still edit them on the normal website, which DeskNotes opens in a window of its own.
 
-Dies ist ein unabhängiges, privates Open-Source-Projekt. Es ist weder mit Google verbunden noch von Google geprüft, unterstützt oder empfohlen. Google, Google Keep und Google Chrome sind Marken von Google LLC. Microsoft Edge und Windows sind Marken von Microsoft.
+This is an independent, private open source project. It is neither affiliated with Google nor reviewed, supported or endorsed by Google. Google, Google Keep and Google Chrome are trademarks of Google LLC. Microsoft Edge and Windows are trademarks of Microsoft.
 
-## Funktionsweise
+## How it works
 
-Eine Notiz erscheint als Zettel, sobald sie in Google Notizen das gewählte Label trägt, voreingestellt ist „Desktop“. Wird das Label entfernt, verschwindet der Zettel.
+A note appears on the desktop as soon as it carries the chosen label in Google Keep. The default label is “Desktop”. If the label is removed, the desktop note disappears.
 
-DeskNotes liest das geöffnete Notizfenster über die Bedienungshilfen von Windows, so wie es auch Vorleseprogramme tun. DeskNotes erhält dabei keine Zugangsdaten. Details stehen in [docs/architecture.md](docs/architecture.md).
+DeskNotes reads the open notes window through the accessibility interface of Windows, just as screen readers do. It does not receive any credentials. Details are described in [docs/architecture.md](docs/architecture.md).
 
-## Installieren
+## Installation
 
-`DeskNotes-Setup-<Version>.exe` ausführen und dem Assistenten folgen. Python und Administratorrechte sind nicht nötig, nur Microsoft Edge oder Google Chrome. DeskNotes steht danach im Startmenü und in den Windows-Einstellungen unter „Installierte Apps“.
+Run `DeskNotes-Setup-<version>.exe` and follow the wizard. Neither Python nor administrator rights are required, only Microsoft Edge or Google Chrome. Afterwards, DeskNotes is listed in the Start menu and in the Windows settings under “Installed apps”.
 
-Für ein Update die neue Setup-Datei ausführen. Sie beendet ein laufendes DeskNotes und behält Einstellungen und Zettel.
+To update, run the new setup file. It closes DeskNotes if it is running and keeps your settings and desktop notes.
 
-Der Installer ist nicht digital signiert. Windows kann deshalb vor dem Start warnen. Über „Weitere Informationen“ und „Trotzdem ausführen“ geht es weiter.
+The installer is not digitally signed, so Windows may show a warning before it starts. Select “More info” and “Run anyway” to continue.
 
-Danach wie unter [Einrichtung](#einrichtung) ab Schritt 3 das Label anlegen.
+Then create the label as described under [Setup](#setup), starting with step 3.
 
-## Lokal ausführen
+## Running locally
 
-### Voraussetzungen
+### Requirements
 
-Windows 10 oder 11, Python ab Version 3.10 mit dem Startprogramm `py` sowie Microsoft Edge oder Google Chrome.
+Windows 10 or 11, Python 3.10 or later with the launcher `py`, and Microsoft Edge or Google Chrome.
 
-### Einrichtung
+### Setup
 
-1. `scripts\setup.bat` ausführen. Das Skript legt unter `desktop\.venv` eine eigene Python-Umgebung an. Administratorrechte sind nicht nötig.
-2. `scripts\start.bat` ausführen. Google Notizen öffnet sich in einem eigenen Fenster.
-3. Falls nötig, in diesem Fenster bei Google anmelden.
-4. Das Label „Desktop“ anlegen, einer Notiz zuweisen und links im Menü auswählen. Nach wenigen Sekunden erscheinen die Zettel.
+1. Run `scripts\setup.bat`. The script creates a separate Python environment in `desktop\.venv`. Administrator rights are not required.
+2. Run `scripts\start.bat`. Google Keep opens in a window of its own.
+3. If necessary, sign in to Google in this window.
+4. Create the label “Desktop”, assign it to a note and select it in the menu on the left. The desktop notes appear after a few seconds.
 
-Wird der Projektordner verschoben, muss `setup.bat` erneut ausgeführt werden. Dafür vorher den Ordner `desktop\.venv` löschen.
+If you move the project folder, delete the folder `desktop\.venv` and run `setup.bat` again.
 
-### Bedienung
+### Usage
 
-| Aktion | Wirkung |
+| Action | Effect |
 |---|---|
-| Zettel ziehen | Verschieben, der Platz bleibt gespeichert |
-| Ecke unten rechts ziehen | Größe ändern |
-| Doppelklick auf einen Zettel | Google Notizen öffnen |
-| Rechtsklick auf einen Zettel oder das Tray-Symbol | Menü |
-| Strg+Alt+N | Google Notizen öffnen |
+| Drag a desktop note | Moves it, the position is remembered |
+| Drag the bottom right corner | Changes the size |
+| Double-click a desktop note | Opens Google Keep |
+| Right-click a desktop note or the tray icon | Opens the menu |
+| Ctrl+Alt+N | Opens Google Keep |
 
-Die Zettel aktualisieren sich, solange Google Notizen mit der Ansicht des gewählten Labels geöffnet ist. Das Fenster darf verdeckt oder minimiert sein. In anderen Ansichten und bei geschlossenem Fenster bleibt der letzte Stand sichtbar.
+The desktop notes are updated while Google Keep is open and shows the chosen label. The window may be covered or minimised. In other views, or when the window is closed, the last state remains visible.
 
-### Konfiguration
+### Configuration
 
-Label, Sprache und Startverhalten lassen sich über das Tray-Menü einstellen. Alle Werte liegen in `%LOCALAPPDATA%\DeskNotes\settings.json`.
+The label, the language and the start behaviour can be changed in the settings, which are available from the tray menu. All values are stored in `%LOCALAPPDATA%\DeskNotes\settings.json`.
 
-| Einstellung | Standard | Bedeutung |
+| Setting | Default | Meaning |
 |---|---|---|
-| `label` | `Desktop` | Label der Notizen, die als Zettel erscheinen |
-| `language` | leer | `en` oder `de`, leer folgt der Systemsprache |
-| `browser` | `auto` | `edge` oder `chrome` erzwingen, nur in der Datei änderbar. `auto` nimmt den Standardbrowser, sofern es Edge oder Chrome ist, sonst zuerst Edge |
-| `open_on_start` | `true` | Google Notizen beim Programmstart öffnen |
-| `notes_visible` | `true` | Zettel anzeigen |
+| `label` | `Desktop` | Label of the notes that appear on the desktop |
+| `language` | empty | `en` or `de`, an empty value follows the system language |
+| `browser` | `auto` | `edge` or `chrome` forces a browser and can only be set in the file. `auto` uses the default browser if it is Edge or Chrome, otherwise it tries Edge first |
+| `open_on_start` | `true` | Opens Google Keep when the program starts |
+| `notes_visible` | `true` | Shows the desktop notes |
 
-Für Tests kann die Umgebungsvariable `DESKNOTES_DATA_DIR` einen anderen Datenordner festlegen.
+For tests, the environment variable `DESKNOTES_DATA_DIR` can specify a different data folder.
 
-### Sprachen
+### Languages
 
-Die Texte liegen als `en.json` und `de.json` in `desktop/src/desknotes/locales`. Für eine weitere Sprache genügen eine Datei mit denselben Schlüsseln und ein Eintrag in `LANGUAGES` in `i18n.py`.
+The texts are stored as `en.json` and `de.json` in `desktop/src/desknotes/locales`. To add a language, create a file with the same keys and add an entry to `LANGUAGES` in `i18n.py`.
 
 ### Tests
 
@@ -74,61 +74,61 @@ cd desktop && .venv\Scripts\python -m pytest
 
 ## Docker
 
-Eine Ausführung in Docker ist nicht vorgesehen, weil DeskNotes Fenster auf dem Windows-Desktop anzeigt und mit dem lokal installierten Browser arbeitet. Es gibt daher keine `.env`, keine Ports und keine Verwaltungsoberflächen.
+Running DeskNotes in Docker is not supported, because it shows windows on the Windows desktop and works with the locally installed browser. There is therefore no `.env` file, and there are no ports or administration interfaces.
 
-## Produktiver Einsatz und Veröffentlichung
+## Production use and releases
 
-DeskNotes benötigt keinen Server. Produktiver Einsatz bedeutet die dauerhafte Nutzung auf einem Arbeitsplatz.
+DeskNotes does not need a server. Production use means permanent use on a personal computer.
 
-Dafür wird DeskNotes mit dem Installer eingerichtet und „DeskNotes mit Windows starten“ ausgewählt.
+To set this up, install DeskNotes with the installer and select “Start DeskNotes with Windows”.
 
-### Installer erstellen
+### Building the installer
 
-Einmalig nötig ist [Inno Setup 6](https://jrsoftware.org/isdl.php), auch über `winget install JRSoftware.InnoSetup`. Außerdem muss `scripts\setup.bat` ausgeführt worden sein.
+[Inno Setup 6](https://jrsoftware.org/isdl.php) must be installed once, for example with `winget install JRSoftware.InnoSetup`. `scripts\setup.bat` must also have been run.
 
-Danach erstellt `scripts\build_installer.bat` die Datei `export\DeskNotes-Setup-<Version>.exe`. Die Version stammt aus `version.py`. Liegt Inno Setup in einem anderen Ordner, nennt die Umgebungsvariable `INNO_SETUP_COMPILER` den Pfad zu `ISCC.exe`.
+`scripts\build_installer.bat` then creates the file `export\DeskNotes-Setup-<version>.exe`. The version is taken from `version.py`. If Inno Setup is installed in a different folder, set the environment variable `INNO_SETUP_COMPILER` to the path of `ISCC.exe`.
 
-| Datei | Aufgabe |
+| File | Purpose |
 |---|---|
-| `tools/build_installer.py` | Ablauf, Symbole und Lizenztexte |
-| `packaging/desknotes.spec` | Bündelung von Programm, Python und Qt mit PyInstaller |
-| `packaging/desknotes.iss` | Assistent, Verknüpfungen, Autostart und Deinstallation |
+| `tools/build_installer.py` | Build process, icons and licence texts |
+| `packaging/desknotes.spec` | Bundles the program, Python and Qt with PyInstaller |
+| `packaging/desknotes.iss` | Wizard, shortcuts, automatic start and uninstallation |
 
-Der Ordner `export` gehört nicht zum Repository. Fertige Installer werden auf GitHub als Release angeboten.
+The folder `export` is not part of the repository. Finished installers are published as GitHub releases.
 
-### Neue Version
+### New version
 
-1. Versionsnummer in `desktop/src/desknotes/version.py` anpassen und [CHANGELOG.md](CHANGELOG.md) ergänzen.
-2. Alle Tests ausführen und die Quellcode-Dokumentation mit `python tools/generate_source_docs.py` erneuern.
-3. Prüfen, dass das Repository keine privaten Notizen oder Screenshots mit privaten Inhalten enthält.
-4. Den Installer erstellen und einmal installieren, starten und deinstallieren.
+1. Change the version number in `desktop/src/desknotes/version.py` and update [CHANGELOG.md](CHANGELOG.md).
+2. Run all tests and renew the source code documentation with `python tools/generate_source_docs.py`.
+3. Check that the repository contains no private notes and no screenshots with private content.
+4. Build the installer, then install, start and uninstall the program once.
 
-## Entfernen
+## Removal
 
-Eine installierte Version wird in den Windows-Einstellungen unter „Installierte Apps“ deinstalliert. Dabei fragt DeskNotes, ob auch die Einstellungen und die lokalen Kopien der Notizen entfernt werden sollen.
+Uninstall an installed version in the Windows settings under “Installed apps”. DeskNotes asks whether the settings and the local copies of the notes should be removed as well.
 
-Bei der lokalen Ausführung DeskNotes beenden und `scripts\uninstall.bat` ausführen, das den Autostart entfernt. Danach können der Projektordner und der Datenordner `%LOCALAPPDATA%\DeskNotes` gelöscht werden.
+If you run DeskNotes locally, quit it and run `scripts\uninstall.bat`, which removes the automatic start. You can then delete the project folder and the data folder `%LOCALAPPDATA%\DeskNotes`.
 
-## Fehlersuche
+## Troubleshooting
 
-Der aktuelle Stand erscheint, wenn der Mauszeiger auf dem Tray-Symbol ruht. Erscheinen keine Notizen, zeigt DeskNotes einen Hinweiszettel mit den nächsten Schritten auf dem Desktop. Ein Doppelklick blendet ihn aus.
+Rest the mouse pointer on the tray icon to see the current state. If no notes appear, DeskNotes shows a message with the next steps on the desktop. Double-click the message to hide it.
 
-| Hinweis | Abhilfe |
+| Message | Solution |
 |---|---|
-| Bitte bei Google anmelden | Im Notizfenster anmelden |
-| DeskNotes wartet auf das Label | Links in Google Notizen das Label auswählen oder in den Einstellungen ein anderes eintragen |
-| Keine Notiz mit dem Label | Einer Notiz das Label geben. Es zählt das Label, nicht der Titel |
-| Das Notizfenster ist nicht lesbar | Edge oder Chrome aktualisieren, mindestens auf Version 138, und das Notizfenster neu öffnen |
-| Die Notizseite wurde nicht erkannt | Google hat die Seite geändert. `%LOCALAPPDATA%\DeskNotes\diagnosis.txt` enthält die technischen Angaben für eine Anpassung, ohne Notizinhalte |
+| Please sign in to Google | Sign in in the notes window |
+| DeskNotes is waiting for the label | Select the label on the left in Google Keep or enter a different one in the settings |
+| No note with the label | Assign the label to a note. The label counts, not the title |
+| The notes window cannot be read | Update Edge or Chrome to version 138 or later and open the notes window again |
+| The notes page was not recognised | Google has changed the page. `%LOCALAPPDATA%\DeskNotes\diagnosis.txt` contains the technical details for an adjustment, without note content |
 
-## Grenzen
+## Limitations
 
-DeskNotes zeigt Titel, Text, Checklisten und Farben. Bilder, Zeichnungen, Aufnahmen und Erinnerungen werden nicht übernommen. Sehr lange Notizen kürzt bereits die Webseite in der Übersicht, deshalb kann auch der Zettel gekürzt sein. Änderungen von Google am Aufbau der Seite können die Aktualisierung jederzeit unterbrechen.
+DeskNotes shows titles, text, checklists and colours. Images, drawings, recordings and reminders are not included. The website itself shortens very long notes in the overview, so the desktop note may be shortened as well. Changes that Google makes to the structure of the page can interrupt the updates at any time.
 
-## Verantwortung der Nutzer
+## Responsibility of users
 
-Für die Nutzung von Google Notizen gelten die [Nutzungsbedingungen von Google](https://policies.google.com/terms?hl=de). DeskNotes verwendet keine inoffizielle Google-Schnittstelle, keine Zugangsdaten, keine automatischen Klicks und keine eigenen Anfragen an Google. Eine ausdrückliche Erlaubnis von Google für diese Nutzung liegt nicht vor. Jeder Nutzer entscheidet selbst, ob er DeskNotes mit seinem Konto einsetzt.
+The [Google Terms of Service](https://policies.google.com/terms?hl=en) apply to the use of Google Keep. DeskNotes uses no unofficial Google interface, no credentials, no automated clicks and no requests of its own to Google. Google has not given explicit permission for this use. All users decide for themselves whether to use DeskNotes with their account.
 
-## Lizenz und Datenschutz
+## Licence and privacy
 
-DeskNotes steht unter der [MIT-Lizenz](LICENSE). Hinweise zu verwendeten Komponenten stehen in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), Angaben zum Datenschutz in [PRIVACY.md](PRIVACY.md).
+DeskNotes is available under the [MIT License](LICENSE). Information about the components used is provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and information about privacy in [PRIVACY.md](PRIVACY.md).
