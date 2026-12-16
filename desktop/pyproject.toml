@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desknotes"
+description = "DeskNotes for Google Notes: shows labelled notes on the Windows desktop"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dirk Burkhardt" }]
+dependencies = [
+    "PySide6-Essentials>=6.7,<7",
+    "comtypes>=1.4,<2; sys_platform == 'win32'",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.gui-scripts]
+desknotes = "desknotes.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "desknotes.version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+desknotes = ["locales/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
