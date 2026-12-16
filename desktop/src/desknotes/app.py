@@ -11,7 +11,6 @@ from logging.handlers import RotatingFileHandler
 
 from PySide6.QtCore import QAbstractNativeEventFilter, QLocale, QObject, QPoint, QTimer
 from PySide6.QtGui import QAction
-from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox, QSystemTrayIcon
 
 from desknotes.domain.notes import Snapshot, is_same_label
@@ -22,6 +21,7 @@ from desknotes.infrastructure import autostart, browser, storage, windows_deskto
 from desknotes.infrastructure.accessibility import AccessibilityReader
 from desknotes.notes_page import NotesPage
 from desknotes.page_monitor import PageMonitor, PageReader
+from desknotes.running_instance import InstanceServer, request_open
 from desknotes.ui import hints, theme
 from desknotes.ui.about_dialog import AboutDialog
 from desknotes.ui.desktop_board import DesktopBoard
@@ -30,7 +30,6 @@ from desknotes.version import APP_ID, APP_TITLE, __version__
 
 _SHORTCUT_ID = 1
 _SHORTCUT_KEY = "N"
-_CONNECT_TIMEOUT_MS = 500
 _MAX_LOG_BYTES = 200_000
 _PROBLEM_CHECK_INTERVAL_MS = 5000
 
@@ -249,13 +248,6 @@ def apply_language(settings: storage.Settings) -> None:
     set_language(choose_language(settings.language, QLocale.system().uiLanguages()))
 
 
-def _notify_running_instance() -> bool:
-    """Ask a running instance to open the page. Return False if there is none."""
-    socket = QLocalSocket()
-    socket.connectToServer(APP_ID)
-    return socket.waitForConnected(_CONNECT_TIMEOUT_MS)
-
-
 def _start_log() -> None:
     """Write warnings to a small file, as the program has no console."""
     handler = RotatingFileHandler(
@@ -278,15 +270,13 @@ def run() -> int:
     qt_application.setFont(theme.application_font())
     qt_application.setWindowIcon(theme.application_icon())
 
-    if _notify_running_instance():
+    if request_open():
         return 0
     _start_log()
-    QLocalServer.removeServer(APP_ID)
-    server = QLocalServer()
-    server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
-    server.listen(APP_ID)
+    server = InstanceServer()
 
     application = Application()
-    server.newConnection.connect(application.open_page)
+    server.open_requested.connect(application.open_page)
+    server.quit_requested.connect(qt_application.quit)
     qt_application.aboutToQuit.connect(application.shut_down)
     return qt_application.exec()

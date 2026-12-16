@@ -10,6 +10,16 @@ Eine Notiz erscheint als Zettel, sobald sie in Google Notizen das gewählte Labe
 
 DeskNotes liest das geöffnete Notizfenster über die Bedienungshilfen von Windows, so wie es auch Vorleseprogramme tun. DeskNotes erhält dabei keine Zugangsdaten. Details stehen in [docs/architecture.md](docs/architecture.md).
 
+## Installieren
+
+`DeskNotes-Setup-<Version>.exe` ausführen und dem Assistenten folgen. Python und Administratorrechte sind nicht nötig, nur Microsoft Edge oder Google Chrome. DeskNotes steht danach im Startmenü und in den Windows-Einstellungen unter „Installierte Apps“.
+
+Für ein Update die neue Setup-Datei ausführen. Sie beendet ein laufendes DeskNotes und behält Einstellungen und Zettel.
+
+Der Installer ist nicht digital signiert. Windows kann deshalb vor dem Start warnen. Über „Weitere Informationen“ und „Trotzdem ausführen“ geht es weiter.
+
+Danach wie unter [Einrichtung](#einrichtung) ab Schritt 3 das Label anlegen.
+
 ## Lokal ausführen
 
 ### Voraussetzungen
@@ -70,19 +80,34 @@ Eine Ausführung in Docker ist nicht vorgesehen, weil DeskNotes Fenster auf dem 
 
 DeskNotes benötigt keinen Server. Produktiver Einsatz bedeutet die dauerhafte Nutzung auf einem Arbeitsplatz.
 
-1. Den Projektordner an einen festen Ort legen, zum Beispiel `%LOCALAPPDATA%\Programs\DeskNotes`.
-2. Die Einrichtung wie oben beschrieben durchführen.
-3. In den Einstellungen „Mit Windows starten“ aktivieren.
+Dafür wird DeskNotes mit dem Installer eingerichtet und „DeskNotes mit Windows starten“ ausgewählt.
 
-Für eine neue Version:
+### Installer erstellen
+
+Einmalig nötig ist [Inno Setup 6](https://jrsoftware.org/isdl.php), auch über `winget install JRSoftware.InnoSetup`. Außerdem muss `scripts\setup.bat` ausgeführt worden sein.
+
+Danach erstellt `scripts\build_installer.bat` die Datei `export\DeskNotes-Setup-<Version>.exe`. Die Version stammt aus `version.py`. Liegt Inno Setup in einem anderen Ordner, nennt die Umgebungsvariable `INNO_SETUP_COMPILER` den Pfad zu `ISCC.exe`.
+
+| Datei | Aufgabe |
+|---|---|
+| `tools/build_installer.py` | Ablauf, Symbole und Lizenztexte |
+| `packaging/desknotes.spec` | Bündelung von Programm, Python und Qt mit PyInstaller |
+| `packaging/desknotes.iss` | Assistent, Verknüpfungen, Autostart und Deinstallation |
+
+Der Ordner `export` gehört nicht zum Repository. Fertige Installer werden auf GitHub als Release angeboten.
+
+### Neue Version
 
 1. Versionsnummer in `desktop/src/desknotes/version.py` anpassen und [CHANGELOG.md](CHANGELOG.md) ergänzen.
 2. Alle Tests ausführen und die Quellcode-Dokumentation mit `python tools/generate_source_docs.py` erneuern.
 3. Prüfen, dass das Repository keine privaten Notizen oder Screenshots mit privaten Inhalten enthält.
+4. Den Installer erstellen und einmal installieren, starten und deinstallieren.
 
 ## Entfernen
 
-DeskNotes beenden und `scripts\uninstall.bat` ausführen, das den Autostart entfernt. Danach können der Projektordner und der Datenordner `%LOCALAPPDATA%\DeskNotes` gelöscht werden.
+Eine installierte Version wird in den Windows-Einstellungen unter „Installierte Apps“ deinstalliert. Dabei fragt DeskNotes, ob auch die Einstellungen und die lokalen Kopien der Notizen entfernt werden sollen.
+
+Bei der lokalen Ausführung DeskNotes beenden und `scripts\uninstall.bat` ausführen, das den Autostart entfernt. Danach können der Projektordner und der Datenordner `%LOCALAPPDATA%\DeskNotes` gelöscht werden.
 
 ## Fehlersuche
 

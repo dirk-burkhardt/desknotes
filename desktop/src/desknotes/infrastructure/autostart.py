@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sys
 
-from desknotes.infrastructure.interpreter import windowless_python
+from desknotes.infrastructure.interpreter import start_command
 from desknotes.version import APP_ID
 
 _RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -32,8 +32,7 @@ def set_enabled(enabled: bool) -> None:
 
     with winreg.CreateKey(winreg.HKEY_CURRENT_USER, _RUN_KEY) as key:
         if enabled:
-            command = f'"{windowless_python()}" -m desknotes'
-            winreg.SetValueEx(key, APP_ID, 0, winreg.REG_SZ, command)
+            winreg.SetValueEx(key, APP_ID, 0, winreg.REG_SZ, start_command())
         else:
             try:
                 winreg.DeleteValue(key, APP_ID)

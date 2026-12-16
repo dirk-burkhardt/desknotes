@@ -2,6 +2,10 @@
 
 DeskNotes wird nach [Semantic Versioning](https://semver.org/lang/de/) versioniert.
 
+## 0.6.0 (2026-12-16)
+
+Installer für Windows mit Eintrag im Startmenü und unter „Installierte Apps“. Er bringt Python und Qt mit und wird mit `scripts\build_installer.bat` im Ordner `export` erstellt. Neuer Befehl `quit`, mit dem der Installer ein laufendes DeskNotes beendet.
+
 ## 0.5.1 (2026-12-16)
 
 Die Version steht im Info-Fenster neben dem Titel. Fenstertitel nennen den Programmnamen nicht mehr doppelt. Zusätzliche Trennlinie im Menü.

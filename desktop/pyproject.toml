@@ -16,6 +16,7 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+build = ["pyinstaller>=6.10,<7"]
 
 [project.gui-scripts]
 desknotes = "desknotes.__main__:main"

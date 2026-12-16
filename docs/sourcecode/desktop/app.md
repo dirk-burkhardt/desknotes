@@ -73,10 +73,6 @@ Show information about the program.
 
 Use the language of the settings, or else that of the system.
 
-## `_notify_running_instance() -> bool`
-
-Ask a running instance to open the page. Return False if there is none.
-
 ## `_start_log() -> None`
 
 Write warnings to a small file, as the program has no console.

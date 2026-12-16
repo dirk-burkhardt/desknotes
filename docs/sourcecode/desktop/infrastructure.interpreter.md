@@ -1,11 +1,18 @@
 # `infrastructure.interpreter`
 
-Finds the Python executables that belong to the running environment.
+Finds the command that starts the program.
 
-## `_sibling(name: str) -> Path`
+The program runs either as an installed executable or, during development,
+as a package of a Python environment.
 
-Return an executable next to the current one, or the current one.
+## `is_installed_build() -> bool`
 
-## `windowless_python() -> Path`
+Return whether the program runs as an executable of its own.
+
+## `_windowless_python() -> Path`
 
 Return the Python that opens no console window.
+
+## `start_command() -> str`
+
+Return the command line that starts the program.

@@ -50,6 +50,12 @@ The page shows no identifier for a note. `reconciler.py` assigns identifiers and
 
 Desktop notes lie behind all windows. "Show desktop" lifts the desktop above them. `windows_desktop.py` detects this with an invisible reference window and lifts the notes for as long as the desktop is shown.
 
+### Installed program
+
+PyInstaller puts the program, Python and Qt into one folder instead of a single file. The program starts faster, and the libraries remain replaceable, as the LGPL requires. Inno Setup installs the folder for the current user, so no administrator rights are needed.
+
+`running_instance.py` offers a local channel. A second start uses it to open the notes page, and the installer uses it to end the program before files are replaced or removed.
+
 ## Modules
 
 | Package | Responsibility | May depend on |
@@ -59,6 +65,7 @@ Desktop notes lie behind all windows. "Show desktop" lifts the desktop above the
 | `desknotes.ui` | Windows and dialogs | `domain`, `infrastructure` |
 | `desknotes.app` | Assembly of the program | All packages |
 | `desknotes.i18n` | Texts in English and German | Standard library |
+| `desknotes.running_instance` | Channel between several starts | Qt |
 | `desknotes.notes_page` | Opening and finding the window | `infrastructure` |
 | `desknotes.page_monitor` | Background thread for reading | `domain`, `infrastructure` |
 

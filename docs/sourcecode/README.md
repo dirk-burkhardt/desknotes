@@ -21,6 +21,7 @@ Created by `tools/generate_source_docs.py`.
 * [infrastructure.windows_desktop](desktop/infrastructure.windows_desktop.md)
 * [notes_page](desktop/notes_page.md)
 * [page_monitor](desktop/page_monitor.md)
+* [running_instance](desktop/running_instance.md)
 * [ui.about_dialog](desktop/ui.about_dialog.md)
 * [ui.desktop_board](desktop/ui.desktop_board.md)
 * [ui.hints](desktop/ui.hints.md)
